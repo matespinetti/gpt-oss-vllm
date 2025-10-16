@@ -1,0 +1,23 @@
+[project]
+name = "gpt-oss-vllm-worker"
+version = "1.0.0"
+
+[build]
+dockerfile = "Dockerfile"
+context = "."
+
+[runtime]
+handler = "handler.py"
+python_version = "3.12"
+
+[runtime.env]
+MODEL_PATH = "/runpod-volume/models/gpt-oss-120b"
+# For single GPU (H100/H200 80GB)
+TENSOR_PARALLEL_SIZE = "1"
+# Conservative memory setting for stability
+GPU_MEMORY_UTILIZATION = "0.95"
+# Supports up to 131072 but 32768 is safer
+MAX_MODEL_LEN = "32768"
+DTYPE = "bfloat16"
+# High concurrency for throughput (GPT-OSS recommendation)
+MAX_NUM_SEQS = "512"
